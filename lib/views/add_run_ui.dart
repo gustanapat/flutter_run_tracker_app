@@ -1,12 +1,14 @@
+// ignore_for_file: sort_child_properties_last
+ 
 import 'package:material_ui/material_ui.dart';
-
+ 
 class AddRunUi extends StatefulWidget {
   const AddRunUi({super.key});
-
+ 
   @override
   State<AddRunUi> createState() => _AddRunUiState();
 }
-
+ 
 class _AddRunUiState extends State<AddRunUi> {
   @override
   Widget build(BuildContext context) {
@@ -97,7 +99,7 @@ class _AddRunUiState extends State<AddRunUi> {
                 ),
                 TextField(
                   decoration: InputDecoration(
-                    hintText: 'เช่น 5 กิโลเมตร, 10 กิโลเมตร, ....',
+                    hintText: 'เช่น 1 กม., 5 กม., ....',
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(4.0),
                     ),
@@ -105,42 +107,52 @@ class _AddRunUiState extends State<AddRunUi> {
                   ),
                 ),
                 SizedBox(
-                  height: 20,
+                  height: 30,
                 ),
-                ElevatedButton(
-                  onPressed: () {
-                         
-                  },
-                  style: ElevatedButton.styleFrom(
-                    fixedSize: Size(
-                      MediaQuery.of(context).size.width - 110,
-                      42,
-                    ),
-                    backgroundColor: const Color(0xFF4CAF50),
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                  child: const Text('บันทึกข้อมูล'),
-                ),
-                const SizedBox(height: 12),
+                // ปุ่มบันทึก
                 ElevatedButton(
                   onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    fixedSize: Size(
-                      MediaQuery.of(context).size.width - 110,
-                      42,
-                    ),
-                    backgroundColor: const Color(0xFFF44336),
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4),
+                  child: Text(
+                    'บันทึก',
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.white,
                     ),
                   ),
-                  child: const Text('ยกเลิก'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color.fromARGB(255, 6, 156, 11),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4.0),
+                    ),
+                    fixedSize: Size(
+                      MediaQuery.of(context).size.width * 0.8,
+                      50,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                // ปุ่มยกเลิก
+                ElevatedButton(
+                  onPressed: () {},
+                  child: Text(
+                    'ยกเลิก',
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.white,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color.fromARGB(255, 234, 0, 0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4.0),
+                    ),
+                    fixedSize: Size(
+                      MediaQuery.of(context).size.width * 0.8,
+                      50,
+                    ),
+                  ),
                 ),
               ],
             ),
