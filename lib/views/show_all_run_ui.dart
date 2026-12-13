@@ -1,5 +1,8 @@
+import 'package:flutter_run_tracker_app/services/run_supabase_service.dart';
 import 'package:flutter_run_tracker_app/views/add_run_ui.dart';
+import 'package:flutter_run_tracker_app/views/update_delete_run_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_run_tracker_app/models/run.dart';
 
 class ShowAllRunUi extends StatefulWidget {
   const ShowAllRunUi({super.key});
@@ -9,6 +12,23 @@ class ShowAllRunUi extends StatefulWidget {
 }
 
 class _ShowAllRunUiState extends State<ShowAllRunUi> {
+  List<Run>? runDatas = [];
+
+  Future<void> getAllRunDatas() async {
+    //เรียกใช้งานคำสั่ง getAllRuns() ของ RunSupabaseService
+    final datas = await RunSupabaseService().getAllRuns();
+
+    setState(() {
+      runDatas = datas;
+    });
+  }
+
+  @override
+  void initState() {
+    getAllRunDatas();
+
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,14 +43,16 @@ class _ShowAllRunUiState extends State<ShowAllRunUi> {
         centerTitle: true,
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
+        onPressed: () async {
           // เปิดไปหน้า AddRunUi แบบย้อนกลับได้
-          Navigator.push(
+          await Navigator.push(
             context,
             MaterialPageRoute<void>(
-              builder: (_) => const AddRunUi(),
+              builder: (context) => const AddRunUi(),
             ),
           );
+
+          getAllRunDatas();
         },
         backgroundColor: const Color(0xFF090359),
         child: const Icon(
@@ -44,7 +66,7 @@ class _ShowAllRunUiState extends State<ShowAllRunUi> {
         children: [
           SizedBox(height: 16),
           Image.asset(
-            'assets/icon/run.png',
+            'assets/images/logo.png',
             width: MediaQuery.of(context).size.width * 0.4,
             height: MediaQuery.of(context).size.width * 0.4,
             fit: BoxFit.cover,
@@ -57,6 +79,45 @@ class _ShowAllRunUiState extends State<ShowAllRunUi> {
               color: Colors.grey[600],
             ),
           ),
+          //แสดงรายการตาราง run_tb
+          SizedBox(height: 30),
+          Expanded(
+            child: ListView.separated(
+              itemCount: runDatas?.length ?? 0,
+              separatorBuilder: (context, index) => const Divider(),
+              itemBuilder: (context, index) {
+                return ListTile(
+                  onTap: () async {
+                    //เปิดไปหน้า UpdateDeleteRunUi() แบบย้อนกลับได้
+                    //แต่เวลาย้อนกลับมาเเล้วอย่าลืมไปดึงข้อมูลมาใหม่
+                    await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => UpdateDeleteRunUi(
+                          runData: runDatas![index],
+                        ),
+                      ),
+                    );
+
+                    getAllRunDatas();
+                  },
+                  title: Text(
+                    'วิ่งที่ไหน : ${runDatas![index].runWhere}',
+                  ),
+                  subtitle: Text(
+                    'วิ่งไปกี่โล : ${runDatas![index].runDistance} กม.',
+                  ),
+                  trailing: Icon(
+                    Icons.arrow_forward_ios,
+                    color: Colors.green,
+                  ),
+                  leading: runDatas?[index].runImageUrl != ''
+                  ? Image.network(runDatas![index].runImageUrl!,width: 50,height: 50,fit: BoxFit.cover)
+                  : Image.asset('assets/images/logo.png',width: 50,height: 50,fit: BoxFit.cover),
+                );
+              },
+            ),
+          )
         ],
       )),
     );

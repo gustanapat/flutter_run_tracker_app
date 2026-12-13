@@ -37,7 +37,7 @@ class _SplashScreenUiState extends State<SplashScreenUi> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Image.asset(
-                    'assets/icon/run.png',
+                    'assets/images/logo.png',
                     width: 160,
                     height: 160,
                     fit: BoxFit.contain,
